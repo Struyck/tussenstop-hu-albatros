@@ -1,0 +1,1202 @@
+<!doctype html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tussenstop naar hu Park Albatros</title>
+  <style>
+    :root {
+      --ink: #17211d;
+      --soft-ink: #31433c;
+      --muted: #62736c;
+      --page: #f7f8f3;
+      --surface: #fffdf8;
+      --surface-strong: #ffffff;
+      --line: #d9ded5;
+      --pine: #1f5d4a;
+      --teal: #287e8c;
+      --coral: #c95f4a;
+      --ochre: #d99b35;
+      --leaf: #d8eadc;
+      --sky: #dcecef;
+      --rose: #f6dfd7;
+      --shadow: 0 18px 44px rgba(23, 33, 29, .12);
+      --radius: 8px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+      color: var(--ink);
+      background: var(--page);
+      letter-spacing: 0;
+    }
+
+    a {
+      color: inherit;
+    }
+
+    button,
+    input {
+      font: inherit;
+      letter-spacing: 0;
+    }
+
+    .wrap {
+      width: min(1160px, calc(100% - 32px));
+      margin: 0 auto;
+    }
+
+    .hero {
+      min-height: 84svh;
+      color: white;
+      background:
+        linear-gradient(90deg, rgba(12, 27, 23, .88), rgba(12, 27, 23, .62) 48%, rgba(12, 27, 23, .18)),
+        linear-gradient(180deg, rgba(12, 27, 23, .14), rgba(12, 27, 23, .72)),
+        url("https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1800&q=80");
+      background-position: center;
+      background-size: cover;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .topbar {
+      min-height: 72px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 900;
+      text-decoration: none;
+    }
+
+    .brand-mark {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      background: var(--ochre);
+      color: #20160a;
+      box-shadow: inset 0 -4px 0 rgba(0, 0, 0, .16);
+    }
+
+    .nav {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+      gap: 6px;
+    }
+
+    .nav a {
+      min-height: 38px;
+      display: inline-flex;
+      align-items: center;
+      padding: 0 12px;
+      border-radius: 999px;
+      text-decoration: none;
+      color: rgba(255, 255, 255, .86);
+      font-size: .94rem;
+      font-weight: 800;
+    }
+
+    .nav a:hover,
+    .nav a:focus-visible {
+      background: rgba(255, 255, 255, .15);
+      color: white;
+      outline: none;
+    }
+
+    .hero-content {
+      flex: 1;
+      display: grid;
+      align-items: end;
+      padding: 54px 0 46px;
+    }
+
+    .hero-copy {
+      max-width: 820px;
+    }
+
+    .eyebrow {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin: 0 0 18px;
+      color: rgba(255, 255, 255, .88);
+      font-weight: 900;
+      text-transform: uppercase;
+      font-size: .82rem;
+    }
+
+    h1,
+    h2,
+    h3,
+    p {
+      letter-spacing: 0;
+    }
+
+    h1 {
+      margin: 0;
+      max-width: 790px;
+      font-size: 5rem;
+      line-height: .94;
+    }
+
+    .lead {
+      margin: 22px 0 0;
+      max-width: 720px;
+      color: rgba(255, 255, 255, .88);
+      font-size: 1.25rem;
+      line-height: 1.58;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 30px;
+    }
+
+    .button {
+      min-height: 46px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      padding: 0 18px;
+      border: 1px solid rgba(255, 255, 255, .42);
+      border-radius: 999px;
+      background: rgba(255, 255, 255, .14);
+      color: white;
+      font-weight: 900;
+      text-decoration: none;
+      backdrop-filter: blur(10px);
+    }
+
+    .button.primary {
+      background: var(--ochre);
+      border-color: var(--ochre);
+      color: #20160a;
+    }
+
+    .route-strip {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr auto 1fr;
+      gap: 10px;
+      align-items: center;
+      margin-top: 42px;
+      max-width: 880px;
+    }
+
+    .route-stop {
+      min-height: 86px;
+      padding: 14px;
+      border: 1px solid rgba(255, 255, 255, .24);
+      border-radius: var(--radius);
+      background: rgba(255, 255, 255, .13);
+      backdrop-filter: blur(12px);
+    }
+
+    .route-stop strong {
+      display: block;
+      font-size: 1.02rem;
+    }
+
+    .route-stop span {
+      display: block;
+      margin-top: 5px;
+      color: rgba(255, 255, 255, .78);
+      font-size: .9rem;
+      line-height: 1.35;
+    }
+
+    .route-line {
+      height: 3px;
+      min-width: 56px;
+      background: rgba(255, 255, 255, .64);
+    }
+
+    main {
+      padding: 34px 0 64px;
+    }
+
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: end;
+      gap: 24px;
+      margin: 34px 0 18px;
+    }
+
+    .section-head h2 {
+      margin: 0;
+      font-size: 2.35rem;
+      line-height: 1.08;
+    }
+
+    .section-head p {
+      max-width: 680px;
+      margin: 8px 0 0;
+      color: var(--muted);
+      line-height: 1.55;
+    }
+
+    .note {
+      max-width: 340px;
+      margin: 0;
+      color: var(--muted);
+      font-size: .93rem;
+      line-height: 1.45;
+    }
+
+    .summary {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: -28px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .summary-item {
+      min-height: 132px;
+      padding: 18px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--surface-strong);
+      box-shadow: var(--shadow);
+    }
+
+    .summary-item span {
+      display: block;
+      color: var(--muted);
+      font-size: .82rem;
+      font-weight: 850;
+      text-transform: uppercase;
+    }
+
+    .summary-item strong {
+      display: block;
+      margin-top: 9px;
+      color: var(--ink);
+      font-size: 1.22rem;
+      line-height: 1.18;
+    }
+
+    .summary-item p {
+      margin: 8px 0 0;
+      color: var(--soft-ink);
+      line-height: 1.45;
+      font-size: .94rem;
+    }
+
+    .advice-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .advice {
+      min-height: 190px;
+      padding: 20px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--surface);
+      box-shadow: 0 14px 34px rgba(23, 33, 29, .08);
+    }
+
+    .advice[data-tone="teal"] {
+      background: linear-gradient(180deg, var(--sky), var(--surface));
+    }
+
+    .advice[data-tone="green"] {
+      background: linear-gradient(180deg, var(--leaf), var(--surface));
+    }
+
+    .advice[data-tone="rose"] {
+      background: linear-gradient(180deg, var(--rose), var(--surface));
+    }
+
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      min-height: 28px;
+      padding: 0 10px;
+      border-radius: 999px;
+      background: rgba(31, 93, 74, .1);
+      color: var(--pine);
+      font-size: .76rem;
+      font-weight: 900;
+      text-transform: uppercase;
+    }
+
+    .advice strong {
+      display: block;
+      margin-top: 16px;
+      font-size: 1.32rem;
+      line-height: 1.2;
+    }
+
+    .advice p {
+      margin: 9px 0 0;
+      color: var(--soft-ink);
+      line-height: 1.52;
+    }
+
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 9px;
+      margin: 0 0 18px;
+    }
+
+    .filter {
+      min-height: 42px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 0 15px;
+      background: var(--surface-strong);
+      color: var(--ink);
+      cursor: pointer;
+      font-weight: 850;
+    }
+
+    .filter:hover,
+    .filter:focus-visible {
+      border-color: var(--pine);
+      outline: none;
+    }
+
+    .filter[aria-pressed="true"] {
+      background: var(--pine);
+      border-color: var(--pine);
+      color: white;
+    }
+
+    .hotel-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .hotel {
+      min-height: 274px;
+      display: grid;
+      grid-template-columns: 138px minmax(0, 1fr);
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--surface-strong);
+      box-shadow: 0 14px 34px rgba(23, 33, 29, .08);
+    }
+
+    .hotel-rank {
+      display: grid;
+      place-items: center;
+      background:
+        linear-gradient(160deg, rgba(255, 255, 255, .12), rgba(0, 0, 0, .18)),
+        var(--pine);
+      color: white;
+      font-size: 2.5rem;
+      font-weight: 950;
+    }
+
+    .hotel:nth-child(3n+2) .hotel-rank {
+      background-color: var(--teal);
+    }
+
+    .hotel:nth-child(3n+3) .hotel-rank {
+      background-color: var(--coral);
+    }
+
+    .hotel-body {
+      padding: 18px;
+      display: grid;
+      gap: 14px;
+    }
+
+    .hotel-top {
+      display: flex;
+      align-items: start;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .hotel h3 {
+      margin: 0;
+      font-size: 1.28rem;
+      line-height: 1.18;
+    }
+
+    .place {
+      margin-top: 5px;
+      color: var(--muted);
+      font-size: .94rem;
+      line-height: 1.35;
+    }
+
+    .badge {
+      flex: 0 0 auto;
+      max-width: 150px;
+      min-height: 28px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0 10px;
+      border-radius: 999px;
+      background: #f3e3bf;
+      color: #6b490c;
+      font-size: .74rem;
+      font-weight: 900;
+      text-transform: uppercase;
+      text-align: center;
+    }
+
+    .facts {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    .fact {
+      min-height: 70px;
+      padding: 10px;
+      border: 1px solid #e3e8df;
+      border-radius: var(--radius);
+      background: #f8faf5;
+    }
+
+    .fact span {
+      display: block;
+      color: var(--muted);
+      font-size: .74rem;
+      font-weight: 850;
+    }
+
+    .fact strong {
+      display: block;
+      margin-top: 5px;
+      font-size: .95rem;
+      line-height: 1.22;
+    }
+
+    .verdict {
+      margin: 0;
+      color: var(--soft-ink);
+      line-height: 1.5;
+    }
+
+    .links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 9px;
+      align-items: center;
+    }
+
+    .mini-link {
+      min-height: 38px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0 13px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: var(--surface-strong);
+      color: var(--ink);
+      text-decoration: none;
+      font-size: .86rem;
+      font-weight: 850;
+    }
+
+    .mini-link.primary {
+      background: var(--pine);
+      border-color: var(--pine);
+      color: white;
+    }
+
+    .planner {
+      display: grid;
+      grid-template-columns: minmax(0, .95fr) minmax(0, 1.05fr);
+      gap: 16px;
+    }
+
+    .panel {
+      padding: 22px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--surface-strong);
+      box-shadow: 0 14px 34px rgba(23, 33, 29, .08);
+    }
+
+    .panel h3 {
+      margin: 0;
+      font-size: 1.45rem;
+    }
+
+    .steps {
+      display: grid;
+      gap: 12px;
+      margin-top: 16px;
+    }
+
+    .step {
+      display: grid;
+      grid-template-columns: 72px minmax(0, 1fr);
+      gap: 14px;
+      align-items: start;
+      padding-bottom: 12px;
+      border-bottom: 1px solid #edf0ea;
+    }
+
+    .step:last-child {
+      padding-bottom: 0;
+      border-bottom: 0;
+    }
+
+    .time {
+      min-height: 32px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 999px;
+      background: var(--sky);
+      color: #22515a;
+      font-size: .82rem;
+      font-weight: 900;
+    }
+
+    .step strong {
+      display: block;
+      font-size: 1rem;
+    }
+
+    .step span {
+      display: block;
+      margin-top: 4px;
+      color: var(--muted);
+      line-height: 1.43;
+    }
+
+    .checklist {
+      display: grid;
+      gap: 11px;
+      margin: 16px 0 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .checklist li {
+      display: grid;
+      grid-template-columns: 28px minmax(0, 1fr);
+      gap: 10px;
+      color: var(--soft-ink);
+      line-height: 1.45;
+    }
+
+    .check {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      background: var(--leaf);
+      color: var(--pine);
+      font-size: .78rem;
+      font-weight: 950;
+    }
+
+    .final-choice {
+      display: grid;
+      grid-template-columns: minmax(0, .86fr) minmax(280px, .64fr);
+      gap: 18px;
+      align-items: stretch;
+      margin-top: 18px;
+      overflow: hidden;
+      border-radius: var(--radius);
+      background: var(--ink);
+      color: white;
+    }
+
+    .choice-copy {
+      padding: 26px;
+    }
+
+    .choice-copy h2 {
+      margin: 0;
+      font-size: 2.1rem;
+    }
+
+    .choice-copy p {
+      margin: 12px 0 0;
+      color: rgba(255, 255, 255, .78);
+      line-height: 1.58;
+    }
+
+    .choice-image {
+      min-height: 260px;
+      background:
+        linear-gradient(90deg, rgba(23, 33, 29, .18), rgba(23, 33, 29, .02)),
+        url("https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=1000&q=80");
+      background-size: cover;
+      background-position: center;
+    }
+
+    footer {
+      padding: 30px 0 44px;
+      color: var(--muted);
+      line-height: 1.55;
+    }
+
+    .empty {
+      padding: 24px;
+      border: 1px dashed var(--line);
+      border-radius: var(--radius);
+      color: var(--muted);
+      background: var(--surface);
+    }
+
+    @media (max-width: 980px) {
+      h1 {
+        font-size: 3.8rem;
+      }
+
+      .topbar {
+        align-items: flex-start;
+        flex-direction: column;
+        padding-top: 16px;
+      }
+
+      .nav {
+        justify-content: flex-start;
+      }
+
+      .route-strip,
+      .summary,
+      .advice-grid,
+      .hotel-grid,
+      .planner,
+      .final-choice {
+        grid-template-columns: 1fr;
+      }
+
+      .route-line {
+        width: 3px;
+        min-width: 3px;
+        height: 28px;
+        margin-left: 22px;
+      }
+
+      .section-head {
+        align-items: start;
+        flex-direction: column;
+      }
+
+      .note {
+        max-width: 680px;
+      }
+    }
+
+    @media (max-width: 720px) {
+      .wrap {
+        width: min(100% - 22px, 1160px);
+      }
+
+      .hero {
+        min-height: 88svh;
+        background-position: 58% center;
+      }
+
+      .hero-content {
+        padding: 42px 0 34px;
+      }
+
+      h1 {
+        font-size: 2.72rem;
+        line-height: 1;
+      }
+
+      .lead {
+        font-size: 1.05rem;
+      }
+
+      .hero-actions,
+      .filters,
+      .links {
+        align-items: stretch;
+        flex-direction: column;
+      }
+
+      .button,
+      .filter,
+      .mini-link {
+        width: 100%;
+      }
+
+      .summary {
+        margin-top: 16px;
+      }
+
+      .section-head h2 {
+        font-size: 1.86rem;
+      }
+
+      .hotel {
+        grid-template-columns: 1fr;
+      }
+
+      .hotel-rank {
+        min-height: 82px;
+        font-size: 2rem;
+      }
+
+      .hotel-top {
+        flex-direction: column;
+      }
+
+      .badge {
+        max-width: 100%;
+      }
+
+      .facts {
+        grid-template-columns: 1fr;
+      }
+
+      .step {
+        grid-template-columns: 1fr;
+      }
+
+      .time {
+        width: max-content;
+        padding: 0 12px;
+      }
+
+      .choice-copy {
+        padding: 22px;
+      }
+
+      .choice-copy h2 {
+        font-size: 1.78rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <div class="topbar wrap">
+      <a class="brand" href="#topadvies" aria-label="Tussenstopplanner">
+        <span class="brand-mark">A</span>
+        <span>Tussenstopplanner</span>
+      </a>
+      <nav class="nav" aria-label="Pagina">
+        <a href="#topadvies">Topadvies</a>
+        <a href="#suggesties">Hotels</a>
+        <a href="#ritme">Ritme</a>
+        <a href="#boekcheck">Boekcheck</a>
+      </nav>
+    </div>
+
+    <div class="hero-content wrap">
+      <div class="hero-copy">
+        <p class="eyebrow">Vrijdag 12 juni 2026 &middot; Someren naar hu Park Albatros</p>
+        <h1>Een rustige tussenstop richting Toscane.</h1>
+        <p class="lead">De planner-suggesties vertaald naar een korte shortlist voor 2 volwassenen en 2 jonge kinderen: praktisch vanaf de route, ontbijtbaar, niet te veel gedoe bij aankomst en met een redelijke kans rond het budget.</p>
+        <div class="hero-actions">
+          <a class="button primary" href="#suggesties">Bekijk hotels</a>
+          <a class="button" href="#boekcheck">Boekcheck</a>
+        </div>
+
+        <div class="route-strip" aria-label="Routeoverzicht">
+          <div class="route-stop">
+            <strong>Someren</strong>
+            <span>Vroeg weg, snacktas voorin, pyjama bereikbaar.</span>
+          </div>
+          <div class="route-line"></div>
+          <div class="route-stop">
+            <strong>Basel &middot; Weil &middot; Luzern</strong>
+            <span>Logische zone voor 1 nacht, ontbijt en herstel.</span>
+          </div>
+          <div class="route-line"></div>
+          <div class="route-stop">
+            <strong>hu Park Albatros</strong>
+            <span>San Vincenzo, Toscane, met een tweede reisdag.</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="summary wrap" aria-label="Samenvatting">
+      <article class="summary-item">
+        <span>Reisdoel</span>
+        <strong>1 nacht, snel herstel</strong>
+        <p>Aankomen, eten, douchen, slapen. Geen avondprogramma nodig.</p>
+      </article>
+      <article class="summary-item">
+        <span>Budgetsignaal</span>
+        <strong>Richtprijs &euro;300</strong>
+        <p>Controleer actuele totaalprijs, ontbijt en parkeren voor boeken.</p>
+      </article>
+      <article class="summary-item">
+        <span>Kinderen</span>
+        <strong>1,5 en 2,5 jaar</strong>
+        <p>Speelplek, kinderbed, korte loopafstand en vroeg ontbijt tellen zwaar mee.</p>
+      </article>
+      <article class="summary-item">
+        <span>Beste zone</span>
+        <strong>Weil/L&ouml;rrach</strong>
+        <p>Vaak praktischer geprijsd dan hartje Basel of Luzern.</p>
+      </article>
+    </section>
+
+    <section class="wrap" id="topadvies">
+      <div class="section-head">
+        <div>
+          <h2>Topadvies van de planner</h2>
+          <p>De selectie is gerangschikt op routegemak, peuterpraktijk, ontbijtmogelijkheid en budgetkans. Prijzen en beschikbaarheid zijn niet live in deze pagina.</p>
+        </div>
+        <p class="note">Voor boeken: check bezetting voor 2 volwassenen plus 2 kinderen, annuleringsvoorwaarden en late aankomst op vrijdag 12 juni 2026.</p>
+      </div>
+
+      <div class="advice-grid">
+        <article class="advice" data-tone="green">
+          <span class="tag">Beste balans</span>
+          <strong>Hotel Meyerhof of B&amp;B HOTEL Basel/Weil</strong>
+          <p>De meest logische routekeuze: rond Basel, haalbare eerste reisdag, eenvoudige aankomst en de beste kans om binnen budget te blijven.</p>
+        </article>
+        <article class="advice" data-tone="teal">
+          <span class="tag">Beste voor kinderen</span>
+          <strong>CH&Auml;RNSMATT Rothenburg</strong>
+          <p>Speelparadijs, buitenruimte en echte energie-kwijt-stop. Alleen kiezen als een langere eerste reisdag goed voelt.</p>
+        </article>
+        <article class="advice" data-tone="rose">
+          <span class="tag">Budgetbackup</span>
+          <strong>Mulhouse of L&ouml;rrach</strong>
+          <p>Goede uitwijkrichting als Zwitserland duur uitvalt. Minder glamour, wel rustiger voor planning, parkeren en totaalprijs.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="wrap" id="suggesties">
+      <div class="section-head">
+        <div>
+          <h2>Hotelshortlist</h2>
+          <p>Filter de planner-suggesties op wat op dat moment het zwaarst weegt: balans, kinderen, budget of een kortere eerste dag.</p>
+        </div>
+      </div>
+
+      <div class="filters" role="group" aria-label="Filter hotels">
+        <button class="filter" type="button" data-filter="all" aria-pressed="true">Alles</button>
+        <button class="filter" type="button" data-filter="balance">Beste balans</button>
+        <button class="filter" type="button" data-filter="kids">Meest kindvriendelijk</button>
+        <button class="filter" type="button" data-filter="budget">Beste budgetkans</button>
+        <button class="filter" type="button" data-filter="short">Kortere dag 1</button>
+      </div>
+
+      <div class="hotel-grid" id="hotels"></div>
+    </section>
+
+    <section class="wrap" id="ritme">
+      <div class="section-head">
+        <div>
+          <h2>Reisritme met peuters</h2>
+          <p>Rustiger dan een strak schema: een vroege start, een echte lunchpauze, aankomst voor het avondeten en de volgende ochtend zonder extra uitstap weer door.</p>
+        </div>
+      </div>
+
+      <div class="planner">
+        <article class="panel">
+          <h3>Dag 1</h3>
+          <div class="steps">
+            <div class="step">
+              <span class="time">06:30</span>
+              <div><strong>Vertrekken uit Someren</strong><span>Eerste lange blok rijden terwijl iedereen nog relatief fris is.</span></div>
+            </div>
+            <div class="step">
+              <span class="time">10:00</span>
+              <div><strong>Korte pauze</strong><span>Luiers, benen strekken, snack en weer door zonder grote omweg.</span></div>
+            </div>
+            <div class="step">
+              <span class="time">12:30</span>
+              <div><strong>Lunch met speelruimte</strong><span>Liever grasveld of speeltuin dan alleen een druk tankstation.</span></div>
+            </div>
+            <div class="step">
+              <span class="time">16:30</span>
+              <div><strong>Aankomen en landen</strong><span>Kamer in, simpele maaltijd, korte wandeling, bedritueel.</span></div>
+            </div>
+          </div>
+        </article>
+
+        <article class="panel">
+          <h3>Dag 2</h3>
+          <div class="steps">
+            <div class="step">
+              <span class="time">07:00</span>
+              <div><strong>Ontbijt</strong><span>Geen sightseeingdruk. Eten, inpakken, toiletronde en vertrekken.</span></div>
+            </div>
+            <div class="step">
+              <span class="time">09:00</span>
+              <div><strong>Richting Toscane</strong><span>De tweede reisdag blijft lang, dus houd pauzes voorspelbaar.</span></div>
+            </div>
+            <div class="step">
+              <span class="time">13:00</span>
+              <div><strong>Lunch en dutmoment</strong><span>Maak het makkelijk: broodjes, schaduw, reservekleding dichtbij.</span></div>
+            </div>
+            <div class="step">
+              <span class="time">Later</span>
+              <div><strong>hu Park Albatros</strong><span>Alleen aankomen en installeren. Zwembad of park kan morgen.</span></div>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="wrap" id="boekcheck">
+      <div class="section-head">
+        <div>
+          <h2>Boekcheck</h2>
+          <p>De vragen die bij deze reis belangrijker zijn dan een mooi plaatje van de kamer.</p>
+        </div>
+      </div>
+
+      <div class="planner">
+        <article class="panel">
+          <h3>Must-haves</h3>
+          <ul class="checklist">
+            <li><span class="check">1</span><span>1 kamer voor 2 volwassenen en 2 jonge kinderen, of duidelijk weten dat 2 kamers nodig zijn.</span></li>
+            <li><span class="check">2</span><span>Kinderbed of veilige slaapoplossing, liefst met verduistering en weinig geluid.</span></li>
+            <li><span class="check">3</span><span>Ontbijt vroeg genoeg, parkeren dichtbij en late aankomst mogelijk.</span></li>
+            <li><span class="check">4</span><span>Korte wandeling, speeltuin, grasveld of rustige buitenruimte in de buurt.</span></li>
+          </ul>
+        </article>
+
+        <article class="panel">
+          <h3>Vragen voor het hotel</h3>
+          <ul class="checklist">
+            <li><span class="check">A</span><span>Wat is de totaalprijs inclusief ontbijt, toeristenbelasting en parkeren?</span></li>
+            <li><span class="check">B</span><span>Past het gezin volgens de hotelregels samen op de kamer?</span></li>
+            <li><span class="check">C</span><span>Hoe werkt annuleren of wijzigen als de reisplanning schuift?</span></li>
+            <li><span class="check">D</span><span>Is er een makkelijke maaltijdoptie vlakbij zonder druk stadsverkeer?</span></li>
+          </ul>
+        </article>
+      </div>
+
+      <article class="final-choice">
+        <div class="choice-copy">
+          <h2>Beste keuze voor jullie gezin</h2>
+          <p>Kies eerst voor Hotel Meyerhof of B&amp;B HOTEL Basel/Weil als de prijs en kamerindeling kloppen. Dat is de rustigste balans tussen route, budget en gedoe. Als jullie de kinderen echt een speelpauze willen geven en dag 1 wat langer mag zijn, is CH&Auml;RNSMATT de leukste variant.</p>
+        </div>
+        <div class="choice-image" role="img" aria-label="Rustige tussenstop aan een meer"></div>
+      </article>
+    </section>
+  </main>
+
+  <footer class="wrap">
+    <p>Let op: deze pagina gebruikt de bestaande planner-suggesties als shortlist. Controleer voor boeken altijd de actuele prijs, beschikbaarheid, kamerbezetting, ontbijturen, parkeeropties en annuleringsvoorwaarden bij de aanbieder.</p>
+  </footer>
+
+  <script>
+    const hotels = [
+      {
+        name: "Hotel Meyerhof",
+        place: "L&ouml;rrach, Duitsland",
+        rank: "1",
+        badge: "beste balans",
+        budget: "hoog",
+        breakfast: "check",
+        kids: "park dichtbij",
+        verdict: "Waarschijnlijk de beste mix van prijs, route en ruime familiekamer. Niet spectaculair voor kinderen, wel praktisch.",
+        tags: ["all", "balance", "budget", "short"],
+        book: "https://www.hotel-meyerhof.com/room3.html",
+        map: "https://www.google.com/maps/search/?api=1&query=Hotel%20Meyerhof%20L%C3%B6rrach"
+      },
+      {
+        name: "B&B HOTEL Basel/Weil am Rhein",
+        place: "Weil am Rhein, Duitsland",
+        rank: "2",
+        badge: "budgetlogisch",
+        budget: "hoog",
+        breakfast: "toeslag",
+        kids: "familiekamer",
+        verdict: "Snelwegvriendelijk, familiekamer met stapelbed en ontbijt simpel bij te boeken. Goede keuze als prijs leidend is.",
+        tags: ["all", "balance", "budget", "short"],
+        book: "https://www.hotel-bb.com/en/hotel/weil-am-rhein",
+        map: "https://www.google.com/maps/search/?api=1&query=B%26B%20HOTEL%20Basel%20Weil%20am%20Rhein"
+      },
+      {
+        name: "CH&Auml;RNSMATT Gasthof &amp; Spielparadies",
+        place: "Rothenburg, Zwitserland",
+        rank: "3",
+        badge: "kindertop",
+        budget: "middel",
+        breakfast: "sterk",
+        kids: "speelparadijs",
+        verdict: "De leukste stop voor de kinderen: indoor, outdoor en treinritje. Kies deze als jullie dag 1 langer durven maken.",
+        tags: ["all", "kids"],
+        book: "https://www.chaernsmatt.ch/",
+        map: "https://www.google.com/maps/search/?api=1&query=Ch%C3%A4rnsmatt%20Gasthof%20Spielparadies%20Rothenburg"
+      },
+      {
+        name: "Hotel Restaurant Sonnenberg",
+        place: "Kriens, bij Luzern",
+        rank: "4",
+        badge: "buitenlucht",
+        budget: "middel",
+        breakfast: "buffet",
+        kids: "speeltuin",
+        verdict: "Rustiger en mooier dan een ketenhotel, met speeltuin en minigolf. Minder ideaal als je supersnel wilt doorrijden.",
+        tags: ["all", "kids"],
+        book: "https://sonnenberg.ch/sleep/",
+        map: "https://www.google.com/maps/search/?api=1&query=Hotel%20Restaurant%20Sonnenberg%20Kriens"
+      },
+      {
+        name: "Hotel Maximilian",
+        place: "Weil am Rhein, Duitsland",
+        rank: "5",
+        badge: "ruimte",
+        budget: "middel",
+        breakfast: "toeslag",
+        kids: "grote kamer",
+        verdict: "Interessant als jullie meer slaapruimte willen. Vraag specifiek naar vierpersoonskamer, ontbijt en parkeren.",
+        tags: ["all", "budget", "short"],
+        book: "https://www.hd-weil.de/en/hotel-maximilian",
+        map: "https://www.google.com/maps/search/?api=1&query=Hotel%20Maximilian%20Weil%20am%20Rhein"
+      },
+      {
+        name: "Hotel Dreil&auml;nderbr&uuml;cke",
+        place: "Weil am Rhein, Duitsland",
+        rank: "6",
+        badge: "makkelijk",
+        budget: "middel",
+        breakfast: "toeslag",
+        kids: "wandeling",
+        verdict: "Grote kamers, parkeren en Rijnwandeling bij de deur. Goed voor rustig aankomen zonder veel gedoe.",
+        tags: ["all", "short"],
+        book: "https://www.hd-weil.de/en/hotel-dreilaenderbruecke",
+        map: "https://www.google.com/maps/search/?api=1&query=Hotel%20Dreil%C3%A4nderbr%C3%BCcke%20Weil%20am%20Rhein"
+      },
+      {
+        name: "ibis Styles Basel City",
+        place: "Basel, Zwitserland",
+        rank: "7",
+        badge: "ontbijt",
+        budget: "middel",
+        breakfast: "inbegrepen",
+        kids: "stadspark",
+        verdict: "Voorspelbare hotelkeuze met ontbijt. Let op parkeerkosten en check of 1 kamer genoeg is.",
+        tags: ["all", "short"],
+        book: "https://all.accor.com/hotel/9665/index.en.shtml",
+        map: "https://www.google.com/maps/search/?api=1&query=ibis%20Styles%20Basel%20City"
+      },
+      {
+        name: "Holiday Inn Express Luzern - Kriens",
+        place: "Kriens, Zwitserland",
+        rank: "8",
+        badge: "ketencomfort",
+        budget: "middel",
+        breakfast: "inbegrepen",
+        kids: "omgeving",
+        verdict: "Comfortabel en betrouwbaar, maar minder speels. Goed als CH&Auml;RNSMATT of Sonnenberg niet past.",
+        tags: ["all"],
+        book: "https://www.ihg.com/holidayinnexpress/hotels/gb/en/luzern/qljlk/hoteldetail",
+        map: "https://www.google.com/maps/search/?api=1&query=Holiday%20Inn%20Express%20Luzern%20Kriens"
+      },
+      {
+        name: "Motel One Basel",
+        place: "Basel, Zwitserland",
+        rank: "9",
+        badge: "centrum",
+        budget: "laag-middel",
+        breakfast: "toeslag",
+        kids: "stad",
+        verdict: "Mooi centraal als jullie Basel kort willen zien. Minder handig voor parkeren en vlot doorreizen.",
+        tags: ["all", "short"],
+        book: "https://www.basel.com/en/Basel/ukv/house/Basel-Hotel-Motel-One-Basel-TDS00020011075397404",
+        map: "https://www.google.com/maps/search/?api=1&query=Motel%20One%20Basel"
+      },
+      {
+        name: "B&B HOTEL Mulhouse Ile Napoleon",
+        place: "Illzach/Mulhouse, Frankrijk",
+        rank: "10",
+        badge: "alternatief",
+        budget: "hoog",
+        breakfast: "toeslag",
+        kids: "museumregio",
+        verdict: "Goede uitwijkoptie als Basel en Luzern te duur zijn. Iets noordelijker, maar vaak vriendelijker geprijsd.",
+        tags: ["all", "budget", "short"],
+        book: "https://www.hotel-bb.com/en/hotel/mulhouse-ile-napoleon",
+        map: "https://www.google.com/maps/search/?api=1&query=B%26B%20HOTEL%20Mulhouse%20Ile%20Napoleon"
+      }
+    ];
+
+    const list = document.querySelector("#hotels");
+    const filterButtons = Array.from(document.querySelectorAll(".filter"));
+
+    function render(filter = "all") {
+      const selectedHotels = hotels.filter((hotel) => hotel.tags.includes(filter));
+      list.innerHTML = "";
+
+      if (!selectedHotels.length) {
+        const empty = document.createElement("p");
+        empty.className = "empty";
+        empty.textContent = "Geen hotels gevonden voor dit filter.";
+        list.appendChild(empty);
+        return;
+      }
+
+      selectedHotels.forEach((hotel) => {
+        const card = document.createElement("article");
+        card.className = "hotel";
+        card.innerHTML = `
+          <div class="hotel-rank">${hotel.rank}</div>
+          <div class="hotel-body">
+            <div class="hotel-top">
+              <div>
+                <h3>${hotel.name}</h3>
+                <div class="place">${hotel.place}</div>
+              </div>
+              <span class="badge">${hotel.badge}</span>
+            </div>
+            <div class="facts">
+              <div class="fact"><span>Budgetkans</span><strong>${hotel.budget}</strong></div>
+              <div class="fact"><span>Ontbijt</span><strong>${hotel.breakfast}</strong></div>
+              <div class="fact"><span>Kids</span><strong>${hotel.kids}</strong></div>
+            </div>
+            <p class="verdict">${hotel.verdict}</p>
+            <div class="links">
+              <a class="mini-link primary" href="${hotel.book}" target="_blank" rel="noreferrer">Check prijs</a>
+              <a class="mini-link" href="${hotel.map}" target="_blank" rel="noreferrer">Open kaart</a>
+            </div>
+          </div>
+        `;
+        list.appendChild(card);
+      });
+    }
+
+    filterButtons.forEach((button) => {
+      button.addEventListener("click", () => {
+        filterButtons.forEach((item) => item.setAttribute("aria-pressed", "false"));
+        button.setAttribute("aria-pressed", "true");
+        render(button.dataset.filter);
+      });
+    });
+
+    render();
+  </script>
+</body>
+</html>
